@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Fechado por padrão. Criar regras específicas após implementar login e papéis.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
